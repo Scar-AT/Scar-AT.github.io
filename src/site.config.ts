@@ -8,8 +8,7 @@ import type {
 
 export const SITE: SiteConfig = {
   title: "Scarlett AT",
-  description:
-    "Jr Dev",
+  description: "Jr Dev",
   href: "https://scar-at.github.io",
   author: "Scarlett Ayon Tiznado",
   dir: "ltr",
@@ -53,7 +52,7 @@ export const SITE: SiteConfig = {
     label: "CC-BY-NC-4.0",
     href: "https://creativecommons.org/licenses/by-nc/4.0/",
   },
-};
+}
 
 export const PROFILE: ProfileConfig = {
   name: SITE.author,
