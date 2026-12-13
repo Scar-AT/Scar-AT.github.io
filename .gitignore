@@ -15,4 +15,4 @@ pnpm-debug.log*
 output/
 
 # Not using these at the moment
-src\lib\publications
+src/lib/publications
