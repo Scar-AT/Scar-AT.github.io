@@ -65,15 +65,8 @@ export const PROFILE: ProfileConfig = {
   //   "My = /me/, Chiffon = /shi-FON/. I'm Chiffon in English-speaking context.",
   // hover or click on "links" to see all profile links supported. or search PROFILE_ICON_MAP in icon.config.ts, the keys are what used here
   links: {
-    cv: "/doc/",
+    cv: "/doc/ENG-CV_Scarlett Ayon Tiznado.pdf",
     github: "https://github.com/Scar-AT",
-    // resume: "/doc/My_Chiffon_Nguyen_Resume.pdf",
-    // googleScholar: "https://scholar.google.com/citations?user=a25a-rUAAAAJ",
-    // orcid: "https://orcid.org/0009-0002-5787-3948",
-    // openreview: "https://openreview.net/profile?id=~My_Chiffon_Nguyen1",
-    // x: "https://x.com/mychiffonn",
-    // bluesky: "https://bsky.app/profile/mychiffonn.bsky.social",
-    // discord: "https://discordapp.com/users/mychiffonn",
   },
   // where the links above show up. true = that section's default set, false or
   // [] = none, or list keys in the order you want them. The header renders its
