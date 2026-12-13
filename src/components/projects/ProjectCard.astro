@@ -1,0 +1,98 @@
+---
+import type { CollectionEntry } from "astro:content"
+
+import { getProjectLinks } from "@/lib/projects"
+import { slugify } from "@/lib/string-manipulation"
+import Icon from "@/components/base/Icon.astro"
+import Link from "@/components/base/Link.astro"
+
+import "@/styles/card.css"
+
+interface Props {
+  project: CollectionEntry<"projects">
+}
+
+const { project } = Astro.props
+const { title, selected, code, doc, paper, url, release, skills } = project.data
+
+const links = getProjectLinks(code, doc, paper, url, release)
+
+// The detail page is the richer destination when it exists; otherwise send
+// people straight to the thing itself, preferring the live URL over a repo.
+const hasDetailPage = !!project.body?.trim()
+const primaryLink = links.find((link) => link.type === "url") ?? links[0]
+const titleHref = hasDetailPage ? `/projects/${project.id}` : primaryLink?.href
+---
+
+<article
+  class:list={["entry-card project-card", { "is-highlighted": selected }]}
+  data-project-skills={skills.map((skill) => slugify(skill)).join(",")}
+>
+  <div class="project-card-head">
+    <h3 class="entry-card-title">
+      {selected && <span class="sr-only">Featured project: </span>}
+      {titleHref ? (
+          <Link href={titleHref}>
+            {title}
+          </Link>
+        ) : (
+          title
+        )}
+    </h3>
+    {links.length > 0 && (
+        <ul class="project-card-links">
+          {links.map(({ href, icon, label }) => (
+            <li>
+              <Link href={href} class="entry-card-action">
+                <Icon name={icon} />
+                <span>{label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+  </div>
+
+  {project.data.description && (
+      <p class="project-card-description">{project.data.description}</p>
+    )}
+
+  {skills.length > 0 && <p class="project-card-skills">{skills.join(" · ")}</p>}
+</article>
+
+<style>
+  .project-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-xs);
+  }
+
+  .project-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: var(--step--1);
+  }
+
+  .project-card-links svg {
+    inline-size: 0.875em;
+    block-size: 0.875em;
+  }
+
+  .project-card-description {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+    line-height: calc(var(--leading-offset) + 1em);
+  }
+
+  .project-card-skills {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+  }
+</style>

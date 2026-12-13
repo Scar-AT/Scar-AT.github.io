@@ -1,0 +1,250 @@
+---
+import type { ProcessedPublication } from "@/types"
+
+import { slugify } from "@/lib/string-manipulation"
+import CopyButton from "@/components/base/CopyButton.astro"
+import Icon from "@/components/base/Icon.astro"
+import Link from "@/components/base/Link.astro"
+
+import "@/styles/card.css"
+
+interface Props {
+  pub: ProcessedPublication
+  order?: { relevance: number; newest: number }
+}
+
+const { pub, order } = Astro.props
+const domId = `publication-${slugify(pub.title)}-${pub.year ?? "unknown"}`
+const hiddenAuthorsId = `${domId}-authors`
+const abstractId = `${domId}-abstract`
+---
+
+<article
+  class:list={["entry-card pub-card", { "is-highlighted": pub.selected }]}
+  data-pub-keywords={pub.expandedKeywords?.map((k) => slugify(k)).join(",") ?? ""}
+  data-pub-category={pub.category}
+  data-order-relevance={order?.relevance}
+  data-order-newest={order?.newest}
+  data-has-image={pub.image ? "true" : undefined}
+>
+  {pub.image && (
+    <img
+      class="pub-card-image"
+      src={pub.image}
+      alt={pub.imageAlt ?? `Visual summary for “${pub.title}”`}
+      width="1200"
+      height="720"
+      loading="lazy"
+      decoding="async"
+    />
+  )}
+  <div class="pub-card-body">
+    <h3 class="entry-card-title">
+      {pub.selected && <span class="sr-only">Selected publication: </span>}
+      {pub.mainUrl ? (
+        <Link href={pub.mainUrl} external>
+          {pub.title}
+        </Link>
+      ) : (
+        pub.title
+      )}
+    </h3>
+
+    <div class="bibliography-authors">
+      <span set:html={pub.authorData.displayFirstAuthors} />
+      {pub.authorData.hasMore && (
+        <>
+          <button
+            class="author-toggle"
+            data-show-label={`...and ${pub.authorData.hiddenCount} more authors...`}
+            data-hide-label={`...hide ${pub.authorData.hiddenCount} authors...`}
+            aria-expanded="false"
+            aria-controls={hiddenAuthorsId}
+            aria-label={`Show ${pub.authorData.hiddenCount} hidden authors`}
+          >
+            ...and {pub.authorData.hiddenCount} more authors...
+          </button>
+          <span
+            id={hiddenAuthorsId}
+            class="hidden-authors"
+            hidden
+            set:html={` ${pub.authorData.hiddenAuthors}`}
+          />
+        </>
+      )}
+      {pub.authorData.displayLastAuthors && pub.authorData.hasMore && (
+        <span>
+          ,
+          <span set:html={pub.authorData.displayLastAuthors} />
+        </span>
+      )}
+    </div>
+
+    <div class="pub-card-meta">
+      <span class="pub-card-venue">
+        {[pub.publisher, pub.year].filter(Boolean).join(" ")}
+        {pub.award && ` · ${pub.award}`}
+      </span>
+
+      <CopyButton
+        text={pub.bibtex}
+        label="BibTeX"
+        title={`Copy BibTeX for “${pub.title}”`}
+        class="entry-card-action"
+      />
+
+      {pub.links.map(({ href, icon, label }) => (
+        <Link href={href} external class="entry-card-action">
+          <Icon name={icon} />
+          <span>{label}</span>
+        </Link>
+      ))}
+
+      {pub.abstract && (
+        <button
+          type="button"
+          class="entry-card-action"
+          aria-expanded="false"
+          aria-controls={abstractId}
+        >
+          <span>Abstract</span>
+          <Icon name="chevron-down" aria-hidden="true" />
+        </button>
+      )}
+    </div>
+
+    {pub.abstract && (
+      <p class="pub-card-abstract" id={abstractId} hidden>
+        {pub.abstract}
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .pub-card-body {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+
+  .pub-card-image {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 12rem;
+    aspect-ratio: 5 / 3;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+  }
+
+  @media (width >= 40rem) {
+    .pub-card[data-has-image]:not([hidden]) {
+      display: grid;
+      grid-template-columns: 8rem minmax(0, 1fr);
+      align-items: start;
+      column-gap: var(--space-xs);
+    }
+  }
+
+  .bibliography-authors {
+    color: var(--muted-foreground);
+  }
+
+  .bibliography-authors :global(.author-highlight) {
+    color: var(--foreground);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .author-toggle {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+    line-height: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-style: dotted;
+    text-underline-offset: 0.12em;
+    transition:
+      color var(--motion-duration-fast) var(--motion-ease),
+      text-decoration-color var(--motion-duration) var(--motion-ease),
+      text-underline-offset var(--motion-duration) var(--motion-ease);
+  }
+
+  .author-toggle:hover,
+  .author-toggle:focus-visible {
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.18em;
+  }
+
+  .hidden-authors[hidden] {
+    display: none;
+  }
+
+  .pub-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-xs);
+    color: var(--muted-foreground);
+  }
+
+  .pub-card-venue {
+    margin-inline-end: var(--space-3xs);
+    color: var(--foreground);
+  }
+
+  /* Reserve room for "Copied!" so the links after it do not shift */
+  .pub-card-meta :global(.copy-label) {
+    min-inline-size: 3.6em;
+    text-align: start;
+  }
+
+  .pub-card-meta [aria-expanded="true"] :global(svg) {
+    rotate: 180deg;
+  }
+
+  .pub-card-abstract {
+    margin: var(--space-3xs) 0 0;
+    color: var(--foreground);
+    line-height: 1.6;
+  }
+</style>
+<script>
+  /** Shows or hides the panel a card button controls, and relabels it */
+  function togglePanel(button: HTMLButtonElement) {
+    const panel = document.getElementById(
+      button.getAttribute("aria-controls") ?? "",
+    )
+    if (!panel) return
+    const expand = panel.hidden !== false
+    panel.hidden = !expand
+    button.setAttribute("aria-expanded", String(expand))
+
+    const label = expand ? button.dataset.hideLabel : button.dataset.showLabel
+    if (!label) return
+    button.textContent = label
+    button.setAttribute("aria-label", label)
+  }
+
+  function initializeCardToggles() {
+    for (const button of document.querySelectorAll<HTMLButtonElement>(
+      ".pub-card button[aria-controls]:not([data-initialized])",
+    )) {
+      button.dataset.initialized = "true"
+      button.addEventListener("click", () => togglePanel(button))
+    }
+  }
+
+  // Re-initialize on Astro page navigation
+  document.addEventListener("astro:page-load", initializeCardToggles)
+  document.addEventListener("astro:after-swap", initializeCardToggles)
+</script>

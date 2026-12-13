@@ -1,0 +1,234 @@
+---
+import { PROFILE } from "@site-config"
+import { formatCount } from "@/lib/plural"
+import { loadAllPublications } from "@/lib/publications/loader"
+import { PUBLICATION_CATEGORIES } from "@/schemas"
+import CommonLayout from "@/layouts/CommonLayout.astro"
+import FilterDropdown from "@/components/base/FilterDropdown.astro"
+import Link from "@/components/base/Link.astro"
+import TaxonomyChip from "@/components/base/TaxonomyChip.astro"
+import PubCard from "@/components/publications/PubCard.astro"
+
+const ggScholarUrl =
+  typeof PROFILE.links.googleScholar === "object"
+    ? PROFILE.links.googleScholar?.href
+    : PROFILE.links.googleScholar
+
+const { publications, keywords } = await loadAllPublications()
+
+const sortOptions = [
+  {
+    label: "Relevance",
+    pressed: true,
+    data: { "data-pub-sort": "relevance" },
+  },
+  { label: "Newest", data: { "data-pub-sort": "newest" } },
+]
+const typeOptions = [
+  { label: "All", pressed: true, data: { "data-pub-type-filter": "" } },
+  ...Object.entries(PUBLICATION_CATEGORIES).flatMap(([category, label]) => {
+    const count = publications.filter((pub) => pub.category === category).length
+    return count
+      ? [{ label, count, data: { "data-pub-type-filter": category } }]
+      : []
+  }),
+]
+const keywordOptions = [
+  { label: "All", pressed: true, data: { "data-pub-tag-filter": "" } },
+  ...keywords.map(({ slug, keyword, count }) => ({
+    label: keyword,
+    count,
+    data: { "data-pub-tag-filter": slug },
+  })),
+]
+
+const equalContributionNote = [
+  ...new Set(
+    publications.flatMap((pub) =>
+      pub.equalContributionNote ? pub.equalContributionNote.split(". ") : [],
+    ),
+  ),
+].join(". ")
+---
+
+<CommonLayout
+  title="Publications"
+  description="Publications, preprints, and conference tutorials"
+  breadcrumbs={[{ label: "Publications", icon: "research" }]}
+  prose={false}
+>
+  <p class="publication-intro">
+    {formatCount(publications.length, "publication")}
+    ·{" "}
+    {ggScholarUrl ? (
+        <>
+          Full list on{" "}
+          <Link href={ggScholarUrl} external underline class="publication-scholar-link">
+            Google Scholar.
+          </Link>
+        </>
+      ) : (
+        "Publications, preprints, and conference tutorials"
+      )}
+  </p>
+
+  <div class="pub-controls">
+    <FilterDropdown label="Sort" options={sortOptions} />
+    <FilterDropdown label="Type" options={typeOptions} />
+    {keywords.length > 0 && (
+        <FilterDropdown label="Keyword" options={keywordOptions} />
+      )}
+    <span data-active-filter hidden>
+      <TaxonomyChip
+        label="Clear"
+        prefix="×"
+        tone="destructive"
+        data-clear-filter
+        aria-label="Clear publication filters"
+      />
+    </span>
+    <span
+      class="sr-only"
+      aria-live="polite"
+      aria-atomic="true"
+      data-publication-filter-status
+    ></span>
+    {equalContributionNote && (
+        <p class="equal-contribution-note" set:html={equalContributionNote} />
+      )}
+  </div>
+
+  <div
+    class="empty-state"
+    data-publication-empty
+    hidden={publications.length > 0}
+  >
+    <h2>No publications found</h2>
+    <p>
+      {publications.length > 0 ? "Try clearing a filter." : "No publications yet."}
+    </p>
+  </div>
+
+  <div class="entry-list">
+    {publications.map((pub, relevance) => (
+        <PubCard pub={pub} order={{ relevance, newest: pub.newestRank }} />
+      ))}
+  </div>
+</CommonLayout>
+
+<script>
+  import { initFacetedChipFilter } from "@/lib/chip-filter"
+
+  function initPublicationControls() {
+    const controls = document.querySelector<HTMLElement>(".pub-controls")
+    // astro:page-load and astro:after-swap both fire per navigation; skip the
+    // second call so we don't double-bind listeners on this DOM instance
+    if (!controls || controls.dataset.controlsInitialized === "true") return
+    controls.dataset.controlsInitialized = "true"
+
+    initFacetedChipFilter({
+      itemSelector: "[data-pub-keywords]",
+      facets: [
+        {
+          key: "type",
+          itemAttr: "pubCategory",
+          filterButtonSelector: "[data-pub-type-filter]",
+          filterButtonAttr: "pubTypeFilter",
+        },
+        {
+          key: "keyword",
+          itemAttr: "pubKeywords",
+          filterButtonSelector: "[data-pub-tag-filter]",
+          filterButtonAttr: "pubTagFilter",
+        },
+      ],
+      clearButtonSelector: "[data-clear-filter]",
+      activeIndicatorSelector: "[data-active-filter]",
+      statusSelector: "[data-publication-filter-status]",
+      emptyStateSelector: "[data-publication-empty]",
+      resultNoun: "publication",
+    })
+
+    const sortButtons =
+      controls.querySelectorAll<HTMLButtonElement>("[data-pub-sort]")
+    for (const button of sortButtons) {
+      button.addEventListener("click", () => {
+        const key =
+          button.dataset.pubSort === "newest" ? "orderNewest" : "orderRelevance"
+        for (const other of sortButtons)
+          other.setAttribute("aria-pressed", String(other === button))
+        const list = document.querySelector(".entry-list")
+        const cards = [
+          ...(list?.querySelectorAll<HTMLElement>(".pub-card") ?? []),
+        ]
+        list?.append(
+          ...cards.sort(
+            (a, b) => Number(a.dataset[key]) - Number(b.dataset[key]),
+          ),
+        )
+      })
+    }
+
+    // Runs after the buttons' own listeners, so it reads their new state
+    controls.addEventListener("click", () => {
+      for (const dropdown of controls.querySelectorAll(".filter-dropdown")) {
+        const value = dropdown.querySelector("[data-filter-value]")
+        const pressed = dropdown.querySelector(
+          '[aria-pressed="true"] [data-item-label]',
+        )
+        if (value && pressed) value.textContent = pressed.textContent
+      }
+    })
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPublicationControls, {
+      once: true,
+    })
+  } else {
+    initPublicationControls()
+  }
+  document.addEventListener("astro:page-load", initPublicationControls)
+  document.addEventListener("astro:after-swap", initPublicationControls)
+</script>
+
+<style>
+  .pub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  .publication-intro,
+  .equal-contribution-note,
+  .empty-state {
+    color: var(--muted-foreground);
+  }
+
+  .publication-scholar-link {
+    color: var(--foreground);
+  }
+
+  .equal-contribution-note {
+    inline-size: 100%;
+    font-size: var(--step--1);
+  }
+
+  .empty-state {
+    padding-block: var(--space-2xl);
+    text-align: center;
+  }
+
+  .empty-state h2 {
+    margin-block: 0 var(--space-2xs);
+    color: var(--muted-foreground);
+    font-size: var(--step-2);
+    font-weight: var(--font-weight-medium);
+  }
+
+  [data-active-filter][hidden],
+  .empty-state[hidden] {
+    display: none;
+  }
+</style>
