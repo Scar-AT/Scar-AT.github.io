@@ -4,7 +4,7 @@ import { getCollection } from "astro:content"
 import { PROFILE, SITE } from "@site-config"
 import { PostManager } from "@/lib/blog"
 import { getProjects } from "@/lib/projects"
-import { loadSelectedPublications } from "@/lib/publications/loader"
+// import { loadSelectedPublications } from "@/lib/publications/loader"
 import { getLatestUpdates } from "@/lib/updates"
 import Layout from "@/layouts/Layout.astro"
 import Button from "@/components/base/Button.astro"
@@ -12,7 +12,7 @@ import PreviewCard from "@/components/blog/PreviewCard.astro"
 import ProjectCard from "@/components/projects/ProjectCard.astro"
 import Section from "@/components/layout/Section.astro"
 import Profile from "@/components/profile/Profile.astro"
-import PubCard from "@/components/publications/PubCard.astro"
+// import PubCard from "@/components/publications/PubCard.astro"
 import ExperienceTimeline from "@/components/timeline/ExperienceTimeline.astro"
 import UpdatesInline from "@/components/timeline/UpdatesInline.astro"
 
@@ -43,10 +43,10 @@ const cvHref =
     : PROFILE.links.cv
 const renderedUpdates =
   updateCount > 0 ? await getLatestUpdates(updateCount) : []
-const selectedPublications =
-  publicationCount > 0
-    ? (await loadSelectedPublications()).slice(0, publicationCount)
-    : []
+// const selectedPublications =
+//   publicationCount > 0
+//     ? (await loadSelectedPublications()).slice(0, publicationCount)
+//     : []
 const selectedProjects =
   projectCount > 0
     ? (await getProjects((project) => project.data.selected)).slice(
@@ -76,7 +76,7 @@ const recentPostsMetadata = await Promise.all(
       </Section>
     )}
 
-  {selectedPublications.length > 0 && (
+  <!-- {selectedPublications.length > 0 && (
       <Section title="Selected publications" moreLink="/publications">
         <div class="entry-list">
           {selectedPublications.map((pub) => (
@@ -84,7 +84,7 @@ const recentPostsMetadata = await Promise.all(
           ))}
         </div>
       </Section>
-    )}
+    )} -->
   {selectedProjects.length > 0 && (
       <Section title="Selected projects" moreLink="/projects">
         <div class="entry-list">
