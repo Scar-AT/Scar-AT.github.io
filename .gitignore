@@ -13,3 +13,7 @@ pnpm-debug.log*
 .claude/worktrees/
 .playwright-cli/
 output/
+
+# Not using these at the moment
+src/lib/publications
+src/pages/publications.astro
