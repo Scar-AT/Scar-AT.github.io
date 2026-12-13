@@ -14,7 +14,7 @@ import { satteriSidenotes } from "./src/plugins/satteri-sidenotes"
 import { normalizeHeadings } from "./src/plugins/satteri-normalize-headings"
 
 export default defineConfig({
-  site: "https://mychiffonn.com",
+  site: "https://scar-at.github.io",
   compressHTML: true,
   trailingSlash: "never",
   output: "static",

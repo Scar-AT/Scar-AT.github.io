@@ -7,11 +7,11 @@ import type {
 } from "@/types"
 
 export const SITE: SiteConfig = {
-  title: "My Chiffon N.",
+  title: "Scarlett AT",
   description:
-    "AI research for broader world (multilinguality, alignment, human- and animal-compatible AI)",
-  href: "https://mychiffonn.com",
-  author: "My (Chiffon) Nguyen",
+    "Jr Dev",
+  href: "https://scar-at.github.io",
+  author: "Scarlett Ayon Tiznado",
   dir: "ltr",
   defaultPageImage: "/img/social-preview.png",
   defaultPostImage: "/img/social-preview.png",
@@ -22,7 +22,7 @@ export const SITE: SiteConfig = {
       day: "numeric",
       month: "short",
       year: "numeric",
-      timeZone: "Asia/Ho_Chi_Minh",
+      timeZone: "America/Mazatlan",
     },
   },
 
@@ -53,26 +53,26 @@ export const SITE: SiteConfig = {
     label: "CC-BY-NC-4.0",
     href: "https://creativecommons.org/licenses/by-nc/4.0/",
   },
-}
+};
 
 export const PROFILE: ProfileConfig = {
   name: SITE.author,
-  othernames: "Nguyễn Trà My / 阮沐茶 / 윈자미",
-  tagline: "AI Research for Broader World & Life-long Learning",
-  email: "hi@mychiffonn.com",
-  location: "Hanoi, Vietnam",
+  // othernames: "...",
+  tagline: "MX Jr Dev",
+  email: "scarlett.ayont@gmail.com",
+  location: "Sinaloa, Mexico",
   pronouns: "she/her",
-  pronunciation:
-    "My = /me/, Chiffon = /shi-FON/. I'm Chiffon in English-speaking context.",
+  // pronunciation:
+  //   "My = /me/, Chiffon = /shi-FON/. I'm Chiffon in English-speaking context.",
   // hover or click on "links" to see all profile links supported. or search PROFILE_ICON_MAP in icon.config.ts, the keys are what used here
   links: {
-    cv: "/doc/My_Chiffon_Nguyen_CV.pdf",
-    resume: "/doc/My_Chiffon_Nguyen_Resume.pdf",
-    github: "https://github.com/mychiffonn",
-    googleScholar: "https://scholar.google.com/citations?user=a25a-rUAAAAJ",
-    orcid: "https://orcid.org/0009-0002-5787-3948",
-    openreview: "https://openreview.net/profile?id=~My_Chiffon_Nguyen1",
-    x: "https://x.com/mychiffonn",
+    cv: "/doc/",
+    github: "https://github.com/Scar-AT",
+    // resume: "/doc/My_Chiffon_Nguyen_Resume.pdf",
+    // googleScholar: "https://scholar.google.com/citations?user=a25a-rUAAAAJ",
+    // orcid: "https://orcid.org/0009-0002-5787-3948",
+    // openreview: "https://openreview.net/profile?id=~My_Chiffon_Nguyen1",
+    // x: "https://x.com/mychiffonn",
     // bluesky: "https://bsky.app/profile/mychiffonn.bsky.social",
     // discord: "https://discordapp.com/users/mychiffonn",
   },
@@ -80,7 +80,7 @@ export const PROFILE: ProfileConfig = {
   // [] = none, or list keys in the order you want them. The header renders its
   // set as bare icons, so it defaults to a handful rather than everything.
   linksPlacement: {
-    header: ["email", "cv", "googleScholar", "x"],
+    header: ["email", "cv"],
     about: false,
     footer: true,
   },
@@ -90,10 +90,6 @@ export const NAV_LINKS: LinkConfig[] = [
   {
     href: "/projects",
     label: "Projects",
-  },
-  {
-    href: "/publications",
-    label: "Publications",
   },
   {
     href: "/teaching",
@@ -114,21 +110,21 @@ export const NAVIGATION: LinkConfig[] = NAV_LINKS.map(({ href, label }) => ({
   label,
 }))
 
-export const PUB_CONFIG: PublicationConfig = {
-  maxFirstAuthors: 6,
-  maxLastAuthors: 2,
-  highlightAuthor: {
-    firstName: "My Chiffon",
-    lastName: "Nguyen",
-    aliases: ["My Nguyen", "M. Nguyen", "Chiffon Nguyen"],
-  },
-  equalSymbols: {
-    first: "*",
-    second: "†",
-    third: "‡",
-    last: "§",
-  },
-}
+// export const PUB_CONFIG: PublicationConfig = {
+//   maxFirstAuthors: 6,
+//   maxLastAuthors: 2,
+//   highlightAuthor: {
+//     firstName: "My Chiffon",
+//     lastName: "Nguyen",
+//     aliases: ["My Nguyen", "M. Nguyen", "Chiffon Nguyen"],
+//   },
+//   equalSymbols: {
+//     first: "*",
+//     second: "†",
+//     third: "‡",
+//     last: "§",
+//   },
+// }
 
 export const FOOTER: FooterConfig = {
   credits: true,
@@ -141,11 +137,11 @@ if (import.meta.env.DEV && typeof window === "undefined") {
   const {
     FooterConfigSchema,
     ProfileConfigSchema,
-    PublicationConfigSchema,
+    // PublicationConfigSchema,
     SiteConfigSchema,
   } = await import("@/schemas")
   SiteConfigSchema.parse(SITE)
   ProfileConfigSchema.parse(PROFILE)
   FooterConfigSchema.parse(FOOTER)
-  PublicationConfigSchema.parse(PUB_CONFIG)
+  // PublicationConfigSchema.parse(PUB_CONFIG)
 }
