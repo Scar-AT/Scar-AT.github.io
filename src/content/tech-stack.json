@@ -1,50 +1,42 @@
 {
-  "description": "Languages, frameworks, and infrastructure from my work.",
+  "description": "Lo que he usado hasta el momento.",
   "groups": [
     {
       "name": "Languages",
       "icon": "mingcute:code-line",
-      "items": ["Python", "TypeScript", "JavaScript", "SQL", "Bash", "R"]
-    },
-    {
-      "name": "AI & ML",
-      "icon": "mingcute:ai-line",
       "items": [
-        "LLM",
-        "prompt engineering",
-        "evaluation",
-        "agents",
-        "RAG",
-        "Fine-tuning",
-        "PyTorch",
-        "Hugging Face ecosystem",
-        "Unsloth",
-        "Inspect AI"
+        "TypeScript",
+        "JavaScript", 
+        "SQL"
       ]
     },
     {
       "name": "Backend & Data",
       "icon": "mingcute:server-line",
       "items": [
-        "FastAPI",
-        "Flask",
-        "Express.js",
         "REST APIs",
-        "PostgreSQL",
-        "SQLite",
-        "ClickHouse",
-        "Prisma"
+        "PostgreSQL"
       ]
     },
     {
-      "name": "Frontend & Product",
+      "name": "Frontend",
       "icon": "mingcute:layout-line",
-      "items": ["React", "Astro", "Next.js", "Tailwind CSS", "shadcn/ui"]
+      "items": [
+        "React", 
+        "Astro"
+      ]
+    },
+    {
+      "name": "AI & ML",
+      "icon": "mingcute:ai-line",
+      "items": [
+        "LLM"
+      ]
     },
     {
       "name": "DevOps",
       "icon": "mingcute:terminal-box-line",
-      "items": ["Git", "Docker", "CI/CD", "Vercel", "Railway"]
+      "items": ["Git", "Docker"]
     }
   ]
 }
