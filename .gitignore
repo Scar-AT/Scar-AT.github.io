@@ -17,3 +17,4 @@ output/
 # Not using these at the moment
 src/lib/publications
 src/pages/publications.astro
+src/content/publications
