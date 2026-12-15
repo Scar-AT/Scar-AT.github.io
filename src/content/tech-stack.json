@@ -4,34 +4,22 @@
     {
       "name": "Languages",
       "icon": "mingcute:code-line",
-      "items": [
-        "TypeScript",
-        "JavaScript", 
-        "SQL"
-      ]
+      "items": ["TypeScript", "JavaScript", "SQL"]
     },
     {
       "name": "Backend & Data",
       "icon": "mingcute:server-line",
-      "items": [
-        "REST APIs",
-        "PostgreSQL"
-      ]
+      "items": ["REST APIs", "PostgreSQL"]
     },
     {
       "name": "Frontend",
       "icon": "mingcute:layout-line",
-      "items": [
-        "React", 
-        "Astro"
-      ]
+      "items": ["React", "Astro"]
     },
     {
       "name": "AI & ML",
       "icon": "mingcute:ai-line",
-      "items": [
-        "LLM"
-      ]
+      "items": ["LLM"]
     },
     {
       "name": "DevOps",
