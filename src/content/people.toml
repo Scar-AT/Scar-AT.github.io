@@ -6,12 +6,12 @@ avatar   = "https://gravatar.com/avatar/47b0b83e2fd2cf8838cce30a44e11b7d331cf73a
 bio      = "Researcher, Developer, Teacher, and Life-long Learner"
 
 
-[scarlett]
+[scar-at]
 id = "scar-at"
 name = "Scarlett Ayon Tiznado"
 pronouns = "she/her/hers"
 
-[scarlett.links]
+[scar-at.links]
 website       = "https://scar-at.github.io"
 email         = "scarlett.ayont@gmail.com"
 github        = "https://github.com/scar-at"
