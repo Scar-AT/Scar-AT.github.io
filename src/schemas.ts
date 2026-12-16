@@ -97,10 +97,11 @@ export const SiteConfigSchema = z.object({
       href: z.string(),
       label: z.string(),
     })
-    .default({
-      label: "CC-BY-NC-4.0",
-      href: "https://creativecommons.org/licenses/by-nc/4.0/",
-    }),
+    // .default({
+    //   label: "CC-BY-NC-4.0",
+    //   href: "https://creativecommons.org/licenses/by-nc/4.0/",
+    // }),
+    .optional(),
 })
 
 /**
