@@ -2,7 +2,6 @@ import type {
   FooterConfig,
   LinkConfig,
   ProfileConfig,
-  PublicationConfig,
   SiteConfig,
 } from "@/types"
 
@@ -48,10 +47,10 @@ export const SITE: SiteConfig = {
   npmCDN: "https://cdn.jsdelivr.net/npm",
 
   // Content license
-  license: {
-    label: "CC-BY-NC-4.0",
-    href: "https://creativecommons.org/licenses/by-nc/4.0/",
-  },
+  // license: {
+  //   label: "CC-BY-NC-4.0",
+  //   href: "https://creativecommons.org/licenses/by-nc/4.0/",
+  // },
 }
 
 export const PROFILE: ProfileConfig = {
@@ -84,10 +83,6 @@ export const NAV_LINKS: LinkConfig[] = [
     label: "Projects",
   },
   {
-    href: "/teaching",
-    label: "Teaching",
-  },
-  {
     href: "/blog",
     label: "Blog",
   },
@@ -102,27 +97,15 @@ export const NAVIGATION: LinkConfig[] = NAV_LINKS.map(({ href, label }) => ({
   label,
 }))
 
-// export const PUB_CONFIG: PublicationConfig = {
-//   maxFirstAuthors: 6,
-//   maxLastAuthors: 2,
-//   highlightAuthor: {
-//     firstName: "My Chiffon",
-//     lastName: "Nguyen",
-//     aliases: ["My Nguyen", "M. Nguyen", "Chiffon Nguyen"],
-//   },
-//   equalSymbols: {
-//     first: "*",
-//     second: "†",
-//     third: "‡",
-//     last: "§",
-//   },
-// }
-
 export const FOOTER: FooterConfig = {
-  credits: true,
-  sourceCode: "https://github.com/mychiffonn/website",
-  sourceContent: "https://github.com/mychiffonn/website/tree/main/src/content",
-  footerLinks: [],
+  credits: false,
+  sourceCode: "https://github.com/Scar-AT/Scar-AT.github.io",
+  footerLinks: [
+    {
+      href: "https://github.com/mychiffonn/myscholar",
+      label: "Theme: Astro Scholar",
+    },
+  ],
 }
 
 if (import.meta.env.DEV && typeof window === "undefined") {

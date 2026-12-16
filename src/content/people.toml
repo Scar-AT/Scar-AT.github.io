@@ -1,17 +1,11 @@
-[mychiffon]
-id       = "mychiffon"
-name     = "My (Chiffon) Nguyen"
-pronouns = "she/her/hers"
-avatar   = "https://gravatar.com/avatar/47b0b83e2fd2cf8838cce30a44e11b7d331cf73a77f7c413f4c4bee986d848c7?size=512&d=initials"
-bio      = "Researcher, Developer, Teacher, and Life-long Learner"
-
-
-[scarlett]
+[scar-at]
 id = "scar-at"
 name = "Scarlett Ayon Tiznado"
+avatar = "../assets/avatar.jpg"
 pronouns = "she/her/hers"
+bio = "I like coffee! ☕︎"
 
-[scarlett.links]
+[scar-at.links]
 website       = "https://scar-at.github.io"
 email         = "scarlett.ayont@gmail.com"
 github        = "https://github.com/scar-at"
