@@ -66,7 +66,7 @@ export const PROFILE: ProfileConfig = {
   links: {
     cv: "/doc/CV_Scarlett-Ayon-Tiznado.pdf",
     github: "https://github.com/Scar-AT",
-    linkedin: "https://www.linkedin.com/in/scarlettat/"
+    linkedin: "https://www.linkedin.com/in/scarlettat/",
   },
   // where the links above show up. true = that section's default set, false or
   // [] = none, or list keys in the order you want them. The header renders its
