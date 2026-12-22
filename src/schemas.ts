@@ -263,7 +263,8 @@ export const PROJECT_TYPES = [
   { slug: "product", label: "Product" },
   { slug: "tool", label: "Tool" },
   { slug: "open-source", label: "Open Source" },
-  { slug: "coursework", label: "Coursework" },
+  { slug: "coursework", label: "Course Work" },
+  { slug: "internship", label: "Internship" },
 ] as const
 
 export type ProjectTypeSlug = (typeof PROJECT_TYPES)[number]["slug"]
