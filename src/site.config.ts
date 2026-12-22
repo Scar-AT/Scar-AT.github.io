@@ -7,7 +7,7 @@ import type {
 
 export const SITE: SiteConfig = {
   title: "Scarlett AT",
-  description: "Jr Dev",
+  description: "MX Junior Developer",
   href: "https://scar-at.github.io",
   author: "Scarlett Ayon Tiznado",
   dir: "ltr",
@@ -56,7 +56,7 @@ export const SITE: SiteConfig = {
 export const PROFILE: ProfileConfig = {
   name: SITE.author,
   // othernames: "...",
-  tagline: "MX Jr Dev",
+  tagline: "Iterate, learn and improve",
   email: "scarlett.ayont@gmail.com",
   location: "Sinaloa, Mexico",
   pronouns: "she/her",
@@ -64,16 +64,17 @@ export const PROFILE: ProfileConfig = {
   //   "My = /me/, Chiffon = /shi-FON/. I'm Chiffon in English-speaking context.",
   // hover or click on "links" to see all profile links supported. or search PROFILE_ICON_MAP in icon.config.ts, the keys are what used here
   links: {
-    cv: "/doc/ENG-CV_Scarlett Ayon Tiznado.pdf",
+    cv: "/doc/CV_Scarlett-Ayon-Tiznado.pdf",
     github: "https://github.com/Scar-AT",
+    linkedin: "https://www.linkedin.com/in/scarlettat/"
   },
   // where the links above show up. true = that section's default set, false or
   // [] = none, or list keys in the order you want them. The header renders its
   // set as bare icons, so it defaults to a handful rather than everything.
   linksPlacement: {
-    header: ["email", "cv"],
+    header: ["email", "cv", "github"],
     about: false,
-    footer: true,
+    footer: false,
   },
 }
 
