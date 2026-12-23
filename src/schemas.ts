@@ -84,6 +84,8 @@ export const SiteConfigSchema = z.object({
     publicationCount: z.number().int().nonnegative().default(3),
     /** Number of selected projects to show on the home page. Set to 0 to hide. */
     projectCount: z.number().int().nonnegative().default(3),
+    /** Number of selected education institutions to show on the home page */
+    educationCount: z.number().int().nonnegative().default(2),
   }),
 
   // Theme settings
