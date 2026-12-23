@@ -60,8 +60,6 @@ export const PROFILE: ProfileConfig = {
   email: "scarlett.ayont@gmail.com",
   location: "Sinaloa, Mexico",
   pronouns: "she/her",
-  // pronunciation:
-  //   "My = /me/, Chiffon = /shi-FON/. I'm Chiffon in English-speaking context.",
   // hover or click on "links" to see all profile links supported. or search PROFILE_ICON_MAP in icon.config.ts, the keys are what used here
   links: {
     cv: "/doc/CV_Scarlett-Ayon-Tiznado.pdf",
