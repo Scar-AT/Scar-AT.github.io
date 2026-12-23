@@ -39,6 +39,7 @@ export const SITE: SiteConfig = {
     updateCount: 3,
     publicationCount: 3,
     projectCount: 5,
+    educationCount: 2
   },
 
   // Theme settings
