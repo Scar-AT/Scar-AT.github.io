@@ -2,7 +2,6 @@
 import { FOOTER, PROFILE, SITE } from "@site-config"
 import Icon from "@/components/base/Icon.astro"
 import Link from "@/components/base/Link.astro"
-import PlaceBookmarks from "@/components/places/PlaceBookmarks.astro"
 import ProfileLinks from "@/components/profile/ProfileLinks.astro"
 import { getProfileLinkPlacement } from "@/components/profile/helper"
 
@@ -18,7 +17,6 @@ const sourceLinks = [
 ---
 
 <footer>
-  <PlaceBookmarks />
   <div class="footer-inner">
     <ProfileLinks links={PROFILE.links} keys={footerLinks} />
 

@@ -39,6 +39,7 @@ export const SITE: SiteConfig = {
     updateCount: 3,
     publicationCount: 3,
     projectCount: 5,
+    educationCount: 2,
   },
 
   // Theme settings
@@ -60,8 +61,6 @@ export const PROFILE: ProfileConfig = {
   email: "scarlett.ayont@gmail.com",
   location: "Sinaloa, Mexico",
   pronouns: "she/her",
-  // pronunciation:
-  //   "My = /me/, Chiffon = /shi-FON/. I'm Chiffon in English-speaking context.",
   // hover or click on "links" to see all profile links supported. or search PROFILE_ICON_MAP in icon.config.ts, the keys are what used here
   links: {
     cv: "/doc/CV_Scarlett-Ayon-Tiznado.pdf",
@@ -82,10 +81,6 @@ export const NAV_LINKS: LinkConfig[] = [
   {
     href: "/projects",
     label: "Projects",
-  },
-  {
-    href: "/blog",
-    label: "Blog",
   },
   {
     href: "/now",
@@ -110,14 +105,9 @@ export const FOOTER: FooterConfig = {
 }
 
 if (import.meta.env.DEV && typeof window === "undefined") {
-  const {
-    FooterConfigSchema,
-    ProfileConfigSchema,
-    // PublicationConfigSchema,
-    SiteConfigSchema,
-  } = await import("@/schemas")
+  const { FooterConfigSchema, ProfileConfigSchema, SiteConfigSchema } =
+    await import("@/schemas")
   SiteConfigSchema.parse(SITE)
   ProfileConfigSchema.parse(PROFILE)
   FooterConfigSchema.parse(FOOTER)
-  // PublicationConfigSchema.parse(PUB_CONFIG)
 }
