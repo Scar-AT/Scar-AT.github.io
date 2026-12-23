@@ -39,7 +39,7 @@ export const SITE: SiteConfig = {
     updateCount: 3,
     publicationCount: 3,
     projectCount: 5,
-    educationCount: 2
+    educationCount: 2,
   },
 
   // Theme settings
@@ -83,10 +83,6 @@ export const NAV_LINKS: LinkConfig[] = [
     label: "Projects",
   },
   {
-    href: "/blog",
-    label: "Blog",
-  },
-  {
     href: "/now",
     label: "Now",
   },
@@ -109,14 +105,9 @@ export const FOOTER: FooterConfig = {
 }
 
 if (import.meta.env.DEV && typeof window === "undefined") {
-  const {
-    FooterConfigSchema,
-    ProfileConfigSchema,
-    // PublicationConfigSchema,
-    SiteConfigSchema,
-  } = await import("@/schemas")
+  const { FooterConfigSchema, ProfileConfigSchema, SiteConfigSchema } =
+    await import("@/schemas")
   SiteConfigSchema.parse(SITE)
   ProfileConfigSchema.parse(PROFILE)
   FooterConfigSchema.parse(FOOTER)
-  // PublicationConfigSchema.parse(PUB_CONFIG)
 }

@@ -1,68 +1,52 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection } from "astro:content"
 
-import { PROFILE, SITE } from "@site-config";
-import { PostManager } from "@/lib/blog";
-import { getProjects } from "@/lib/projects";
-// import { loadSelectedPublications } from "@/lib/publications/loader"
-import { getLatestUpdates } from "@/lib/updates";
-import Layout from "@/layouts/Layout.astro";
-import Button from "@/components/base/Button.astro";
-import PreviewCard from "@/components/blog/PreviewCard.astro";
-import ProjectCard from "@/components/projects/ProjectCard.astro";
-import Section from "@/components/layout/Section.astro";
-import Profile from "@/components/profile/Profile.astro";
-// import PubCard from "@/components/publications/PubCard.astro"
-import ExperienceTimeline from "@/components/timeline/ExperienceTimeline.astro";
-import EducationTimeline from "@/components/timeline/EducationTimeline.astro";
-import UpdatesInline from "@/components/timeline/UpdatesInline.astro";
+import { PROFILE, SITE } from "@site-config"
+import { PostManager } from "@/lib/blog"
+import { getProjects } from "@/lib/projects"
+import { getLatestUpdates } from "@/lib/updates"
+import Layout from "@/layouts/Layout.astro"
+import Button from "@/components/base/Button.astro"
+import PreviewCard from "@/components/blog/PreviewCard.astro"
+import ProjectCard from "@/components/projects/ProjectCard.astro"
+import Section from "@/components/layout/Section.astro"
+import Profile from "@/components/profile/Profile.astro"
+import ExperienceTimeline from "@/components/timeline/ExperienceTimeline.astro"
+import EducationTimeline from "@/components/timeline/EducationTimeline.astro"
+import UpdatesInline from "@/components/timeline/UpdatesInline.astro"
 
-// import {
-//   Content as MiscContent,
-//   rawContent as miscRaw,
-// } from "@/content/misc.md"
-// import {
-//   Content as ServicesContent,
-//   rawContent as servicesRaw,
-// } from "@/content/services.md"
-
-import "@/styles/callout.css";
-
-// const hasServices = servicesRaw().trim().length > 0
-// const hasMisc = miscRaw().trim().length > 0
+import "@/styles/callout.css"
 
 const {
   home: { careerHighlightCount, updateCount, projectCount, educationCount },
   blog: { featuredPostCount },
-} = SITE;
+} = SITE
 
 const careerHighlights =
-  careerHighlightCount > 0 ? await getCollection("experience") : [];
+  careerHighlightCount > 0 ? await getCollection("experience") : []
 const educationHighlights =
-  educationCount > 0 ? await getCollection("education") : [];
+  educationCount > 0 ? await getCollection("education") : []
 const cvHref =
   typeof PROFILE.links.cv === "object"
     ? PROFILE.links.cv?.href
-    : PROFILE.links.cv;
+    : PROFILE.links.cv
 const renderedUpdates =
-  updateCount > 0 ? await getLatestUpdates(updateCount) : [];
+  updateCount > 0 ? await getLatestUpdates(updateCount) : []
 const selectedProjects =
   projectCount > 0
     ? (await getProjects((project) => project.data.selected)).slice(
         0,
         projectCount,
       )
-    : [];
+    : []
 
 // Blog
-const postManager = PostManager.getInstance();
+const postManager = PostManager.getInstance()
 const recentPosts =
-  featuredPostCount > 0
-    ? await postManager.getMainPosts(featuredPostCount)
-    : [];
+  featuredPostCount > 0 ? await postManager.getMainPosts(featuredPostCount) : []
 const recentPostsMetadata = await Promise.all(
   recentPosts.map((post) => postManager.getMetadata(post.id)),
-);
+)
 ---
 
 <Layout title="Home">
@@ -98,7 +82,7 @@ const recentPostsMetadata = await Promise.all(
     </Section>
   )}
   {renderedUpdates.length > 0 && (
-    <Section title="Latest updates" moreLink="/now">
+    <Section title="What am I doing?" moreLink="/now">
       <UpdatesInline
         renderedUpdates={renderedUpdates}
         itemClass="home-update-content"
@@ -124,7 +108,6 @@ const recentPostsMetadata = await Promise.all(
       </div>
     </Section>
   )} -->
-
 </Layout>
 
 <style>
